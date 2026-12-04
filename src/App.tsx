@@ -11,6 +11,8 @@ import Scene8 from './sections/Scene8';
 import Scene9 from './sections/Scene9';
 import Scene10 from './sections/Scene10';
 import Scene11 from './sections/Scene11';
+import Scene12 from './sections/Scene12';
+import Scene13 from './sections/Scene13';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -35,6 +37,8 @@ export default function App() {
           <Scene9 />
           <Scene10 />
           <Scene11 />
+          <Scene12 />
+          <Scene13 />
         </main>
       </MotionConfig>
     </ReactLenis>

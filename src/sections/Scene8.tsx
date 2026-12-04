@@ -64,7 +64,7 @@ export default function Scene8() {
         <div className="space-y-6 text-sm font-light leading-relaxed text-onk/80 md:col-span-5  md:text-sm py-12">
           <motion.p {...fade(0.2)} className="text-pretty">
             Aqui é onde construímos uma{' '}
-            <strong className="font-bold text-paper">
+            <strong className="font-bold text-ink">
               estética proprietária para a EGEO
             </strong>{' '}
             que ao mesmo tempo já faz parte da conversa nativa do digital.
