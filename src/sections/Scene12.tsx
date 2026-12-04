@@ -25,7 +25,7 @@ const videos: VideoItem[] = [
     tag: 'Abordagem 01',
     title: 'Azulão Chapado & Luz Solar',
     speed: 45,
-    rotate: -1.5
+    rotate: 0
   },
   {
     id: 'por-do-sol',
@@ -33,7 +33,7 @@ const videos: VideoItem[] = [
     tag: 'Abordagem 02',
     title: 'Degradê & Pôr do Sol Cenográfico',
     speed: -35,
-    rotate: 1.5
+    rotate: 0
   }
 ];
 
