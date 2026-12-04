@@ -66,7 +66,7 @@ export default function Hero() {
         transition={{ delay: 2.2, duration: 1 }}
         className="absolute bottom-[7vh] right-[6.5vw] z-10 hidden flex-col items-center gap-2 text-xs uppercase tracking-[0.3em] text-white md:flex"
       >
-        <span style={{ writingMode: 'vertical-rl' }}>Explore</span>
+        <span style={{ writingMode: 'vertical-rl' }}>Vem com a gente!</span>
         <motion.span
           className="block h-12 w-px origin-top bg-white"
           animate={{ scaleY: [0, 1, 0] }}
