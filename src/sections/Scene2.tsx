@@ -42,10 +42,11 @@ export default function Scene2() {
             transition={{ duration: 1, ease, delay: 0.4 }}
             className="mt-[4vh]  max-w-prose text-sm leading-relaxed text-white font-light"
           >
-            A partir da nossa conversa com o time O BOTICARIO, apresentamos aqui
-            mais ideias criativas de como podemos solucionar criativamente a
-            campanha, utilizando os códigos da praia a favor do personagem e de
-            uma linguagem nativa do digital, com muita personalidade e sacadas
+            A partir da nossa conversa com{' '}
+            <strong className="font-black">O BOTICARIO</strong>, apresentamos
+            aqui mais ideia de como podemos solucionar criativamente a campanha,
+            utilizando os códigos da praia a favor do personagem e de uma
+            linguagem nativa do digital, com muita personalidade e sacadas
             inteligentes de interação entre talentos e ambientação.
           </motion.p>
         </div>

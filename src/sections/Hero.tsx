@@ -17,10 +17,7 @@ export default function Hero() {
   const textY = useTransform(scrollYProgress, [0, 1], ['0%', '-40%']);
 
   return (
-    <section
-      ref={ref}
-      className="relative h-screen min-h-140 overflow-hidden bg-sky"
-    >
+    <section ref={ref} className="relative h-screen min-h-140 overflow-hidden">
       {/* Imagem: entrada com zoom-out + parallax no scroll */}
       <motion.div
         className="absolute inset-0"

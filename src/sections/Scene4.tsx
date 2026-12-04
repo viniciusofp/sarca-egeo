@@ -10,7 +10,7 @@ type Block = { title: string; subtitle?: string; items: Item[] };
 const durations = [
   { value: '45', unit: 'min', label: 'Vídeo' },
   { value: '30', unit: 'min', label: 'Foto' },
-  { value: '40', unit: 'min', label: 'Camarim (mínimo)' },
+  { value: '40', unit: 'min', label: 'Camarim' },
   { value: '5', unit: 'min', label: 'Ajuste' }
 ];
 
@@ -182,25 +182,20 @@ const fade = {
 export default function Scene4() {
   return (
     <section className="relative bg-paper px-[6vw] py-[14vh] text-ink">
-      {/* Linha superior + rótulo */}
-      <div className="mb-[8vh]">
-        <div className="h-px bg-ink/30" />
-        <p className="mt-4 flex justify-between text-xs font-semibold uppercase tracking-[0.3em] text-ink/60">
-          <span>04</span>
-          <span>Produção</span>
-        </p>
-      </div>
-
       <div className="grid gap-12 md:grid-cols-12 md:gap-x-10">
         {/* Coluna esquerda: título + durações (fixa no desktop) */}
         <div className="md:col-span-4">
           <div className="md:sticky md:top-[10vh]">
-            <h2 className="font-display text-5xl font-extrabold uppercase leading-none">
+            <motion.p
+              {...fade}
+              className="text-xs font-semibold uppercase tracking-[0.3em] text-verde mb-8"
+            >
+              Produção
+            </motion.p>
+            <h2 className="font-display text-7xl font-extrabold uppercase leading-none">
               Desenho de diária
             </h2>
-            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.3em] text-sky">
-              6 personagens
-            </p>
+            <p className="mt-4 text-ink/80 text-xl">6 personagens</p>
 
             <dl className="mt-10 grid grid-cols-2 border-t border-ink/20">
               {durations.map((d) => (
