@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #f4f1ea;
-  --color-paper: #0a0a0a;
+  --color-ink: #0a0a0a;
+  --color-paper: #f4f1ea;
   --color-accent: #ff4d2e;
   --font-sans: 'DM Sans Variable', sans-serif;
   --font-display: 'Momo Trust Display', sans-serif;
@@ -11,8 +11,8 @@
 }
 
 html {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
 /* Lenis */

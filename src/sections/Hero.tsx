@@ -15,7 +15,6 @@ export default function Hero() {
   const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '15%']);
   const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
   const textY = useTransform(scrollYProgress, [0, 1], ['0%', '-40%']);
-  const fade = useTransform(scrollYProgress, [0, 0.7], [0, 1].reverse());
 
   return (
     <section
@@ -42,18 +41,18 @@ export default function Hero() {
 
       {/* Conteúdo */}
       <motion.div
-        style={{ y: textY, opacity: fade }}
-        className="relative z-10 flex h-full flex-col justify-between px-[6.5vw] pb-[7vh] pt-[8vh]"
+        style={{ y: textY }}
+        className="relative z-10 flex h-full flex-col justify-between px-[6.5vw] pb-[7vh] pt-[8vh] "
       >
         <div className="">
           <img src={`${BASE}web/egeo_branco.png`} alt="" className="w-68" />
 
-          <div className="overflow-hidden">
+          <div className="overflow-hidden backdrop-blur-xl w-fit">
             <motion.p
               initial={{ y: '110%' }}
               animate={{ y: '0%' }}
               transition={{ duration: 0.9, ease, delay: 1 }}
-              className="mt-1 text-2xl font-bold uppercase tracking-wide text-sun bg-sky w-fit p-1 leading-none font-display"
+              className="mt-1 text-3xl font-bold uppercase tracking-wide text-white w-fit pl-6 leading-none font-display"
             >
               Novo lançamento
             </motion.p>
@@ -77,7 +76,7 @@ export default function Hero() {
         transition={{ delay: 2.2, duration: 1 }}
         className="absolute bottom-[7vh] right-[6.5vw] z-10 hidden flex-col items-center gap-2 text-xs uppercase tracking-[0.3em] text-white md:flex"
       >
-        <span style={{ writingMode: 'vertical-rl' }}>Role</span>
+        <span style={{ writingMode: 'vertical-rl' }}>Explore</span>
         <motion.span
           className="block h-12 w-px origin-top bg-white"
           animate={{ scaleY: [0, 1, 0] }}

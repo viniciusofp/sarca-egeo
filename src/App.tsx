@@ -1,7 +1,8 @@
 import { ReactLenis } from 'lenis/react';
 import { MotionConfig } from 'motion/react';
 import Hero from './sections/Hero';
-import Scene from './sections/Scene';
+import Scene2 from './sections/Scene2';
+import Scene3 from './sections/Scene3';
 
 export default function App() {
   return (
@@ -10,11 +11,8 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <main className="font-sans">
           <Hero />
-          <Scene
-            n="01"
-            title="O ponto de partida"
-            text="Aqui entra o texto do tratamento."
-          />
+          <Scene2 />
+          <Scene3 />
         </main>
       </MotionConfig>
     </ReactLenis>
