@@ -22,12 +22,12 @@ export default function Scene3() {
       {/* Título + texto */}
       <div className="grid gap-10 md:grid-cols-12 md:gap-6 items-center">
         <div className=" md:col-span-7">
-          <motion.p
+          {/* <motion.p
             {...fadeUp(0.5)}
             className="text-xs font-semibold uppercase tracking-[0.3em] text-white mb-8"
           >
             Direção de Fotografia
-          </motion.p>
+          </motion.p> */}
           <h2
             aria-label="Shooting Strategy"
             className="text-[clamp(3rem,8vw,8.5rem)] font-display font-extrabold uppercase leading-[0.92] tracking-tight"

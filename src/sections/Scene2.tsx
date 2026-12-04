@@ -43,7 +43,7 @@ export default function Scene2() {
             className="mt-[4vh]  max-w-prose text-sm leading-relaxed text-white font-light"
           >
             A partir da nossa conversa com{' '}
-            <strong className="font-black">O BOTICARIO</strong>, apresentamos
+            <strong className="font-black">O BOTICÁRIO</strong>, apresentamos
             aqui mais ideia de como podemos solucionar criativamente a campanha,
             utilizando os códigos da praia a favor do personagem e de uma
             linguagem nativa do digital, com muita personalidade e sacadas
