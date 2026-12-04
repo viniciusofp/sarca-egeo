@@ -15,6 +15,7 @@ import Scene12 from './sections/Scene12';
 import Scene13 from './sections/Scene13';
 import Scene14 from './sections/Scene14';
 import Scene15 from './sections/Scene15';
+import DesktopNoticeOverlay from './DesktopNoticeOverlay';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -56,6 +57,7 @@ export default function App() {
 
       {/* respeita prefers-reduced-motion automaticamente */}
       <MotionConfig reducedMotion="user">
+        <DesktopNoticeOverlay minWidth={1024} />
         <main className="font-sans">
           <Sequence />
 
