@@ -15,97 +15,51 @@ type OverlayItem = {
 };
 
 const leftStack: OverlayItem[] = [
-  { src: 'web/14-1.png', alt: 'Detalhe esquerdo 1' },
-  { src: 'web/14-2.png', alt: 'Detalhe esquerdo 2' },
-  { src: 'web/14-3.png', alt: 'Detalhe esquerdo 3' },
-  { src: 'web/14-4.png', alt: 'Detalhe esquerdo 4' },
-  { src: 'web/14-5.png', alt: 'Detalhe esquerdo 5' }
+  { src: 'web/14-1.png', alt: 'Detalhe céu azul 1' },
+  { src: 'web/14-2.png', alt: 'Detalhe céu azul 2' },
+  { src: 'web/14-3.png', alt: 'Detalhe céu azul 3' },
+  { src: 'web/14-4.png', alt: 'Detalhe céu azul 4' },
+  { src: 'web/14-5.png', alt: 'Detalhe céu azul 5' }
 ];
 
-const rightStack: OverlayItem[] = [
-  { src: 'web/16-1.png', alt: 'Detalhe direito 1' },
-  { src: 'web/16-2.png', alt: 'Detalhe direito 2' },
-  { src: 'web/16-3.png', alt: 'Detalhe direito 3' },
-  { src: 'web/16-4.png', alt: 'Detalhe direito 4' },
-  { src: 'web/16-5.png', alt: 'Detalhe direito 5' },
-  { src: 'web/16-6.png', alt: 'Detalhe direito 6' },
-  { src: 'web/16-7.png', alt: 'Detalhe direito 7' }
-];
-
-function SideColumn({
-  baseSrc,
-  baseAlt,
-  overlays,
-  progress,
-  side,
-  text,
-  title
-}: {
-  baseSrc: string;
-  baseAlt: string;
-  overlays: OverlayItem[];
-  progress: MotionValue<number>;
-  side: 'left' | 'right';
-  text: string;
-  title: string;
-}) {
-  const isLeft = side === 'left';
-
-  // Parallax da imagem de fundo e da pilha vertical sobreposta
-  const bgY = useTransform(
-    progress,
-    [0, 1],
-    [isLeft ? -25 : 25, isLeft ? 25 : -25]
-  );
-  const stackY = useTransform(
-    progress,
-    [0, 1],
-    [isLeft ? 55 : -55, isLeft ? -55 : 55]
-  );
+function BlueSkyContent({ progress }: { progress: MotionValue<number> }) {
+  const bgY = useTransform(progress, [0, 1], [-25, 25]);
+  const stackY = useTransform(progress, [0, 1], [50, -50]);
 
   return (
-    <div
-      className={
-        'relative flex h-full min-h-0 w-full p-[4svw] items-center overflow-hidden bg-ink'
-      }
-      style={{ justifyContent: isLeft ? 'start' : 'end' }}
-    >
-      {isLeft ? (
-        <div className="absolute right-4 top-4 z-2 p-4 bg-paper rounded backdrop-blur-md text-ink w-xs">
-          <p className="font-bold uppercase text-sky">{title}</p>
-          <p className="text-xs">{text}</p>
-          <p className="text-xs text-ink/40"></p>
-        </div>
-      ) : (
-        <div className="absolute left-4 top-4 z-2 p-4 bg-paper rounded backdrop-blur-md text-ink w-xs">
-          <p className="font-bold uppercase text-sun">{title}</p>
-          <p className="text-xs">{text}</p>
-          <p className="text-xs text-ink/40"></p>
-        </div>
-      )}
+    <div className="relative flex min-h-svh w-full items-center justify-start overflow-hidden bg-ink p-[4svw]">
+      {/* Card de texto */}
+      <div className="absolute right-4 top-4 z-20 w-xs rounded bg-paper p-4 text-ink backdrop-blur-md">
+        <p className="font-bold uppercase text-sky">CÉU AZUL</p>
+        <p className="mt-1 text-xs leading-relaxed">
+          Pintura de espaço delimitado na parede do Estúdio na cor azul (pintura
+          sólida). Areia no chão aplicada sobre lona de proteção
+        </p>
+      </div>
+
       {/* Imagem base de fundo */}
       <motion.div
-        initial={{ opacity: 0, y: isLeft ? 36 : -36, scale: 1.12 }}
+        initial={{ opacity: 0, y: 36, scale: 1.12 }}
         whileInView={{ opacity: 1, y: 0, scale: 1.05 }}
         viewport={{ once: true, amount: 'some' }}
-        transition={{ duration: 1.1, ease, delay: isLeft ? 0 : 0.12 }}
+        transition={{ duration: 1.1, ease }}
         className="absolute inset-0 h-full w-full"
       >
         <motion.img
           style={{ y: bgY }}
-          src={`${BASE}${baseSrc}`}
-          alt={baseAlt}
+          src={`${BASE}web/13.png`}
+          alt="Cenário Céu Azul"
           className="h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-ink/25" />
       </motion.div>
 
-      {/* Disposição vertical das imagens sobrepostas */}
+      {/* Disposição vertical das 5 imagens sobrepostas */}
       <motion.div
         style={{ y: stackY }}
-        className="relative z-10 flex w-[56%] max-w-[180px] flex-col gap-1 py-6 sm:w-[44%]  "
+        className="relative z-10 flex w-[56%] max-w-[180px] flex-col gap-1 py-6 sm:w-[44%]"
       >
-        {overlays.map((item, idx) => (
+        {leftStack.map((item, idx) => (
           <motion.div
             key={item.src}
             initial={{ opacity: 0, y: 24, scale: 0.94 }}
@@ -127,6 +81,10 @@ function SideColumn({
           </motion.div>
         ))}
       </motion.div>
+
+      <div className="absolute bottom-4 left-4 z-20 rounded px-2 py-1 text-xs text-white backdrop-blur-md">
+        imagem gerada em IA para fins ilustrativos
+      </div>
     </div>
   );
 }
@@ -139,40 +97,8 @@ export default function Scene13() {
   });
 
   return (
-    <section
-      ref={ref}
-      className="relative grid h-svh w-full grid-cols-1 overflow-hidden bg-ink md:grid-cols-2"
-    >
-      <SideColumn
-        side="left"
-        baseSrc="web/13.png"
-        baseAlt="Cena esquerda"
-        overlays={leftStack}
-        progress={scrollYProgress}
-        text="Pintura de espaço delimitado na parede do Estúdio na cor azul (pintura sólida). Areia no chão aplicada sobre lona de proteção"
-        title="CÉU AZUL"
-      />
-
-      <SideColumn
-        side="right"
-        baseSrc="web/15.png"
-        baseAlt="Cena direita"
-        overlays={rightStack}
-        progress={scrollYProgress}
-        text="Estrutura em trainel com aplicação de material impresso e tensionado, reproduzindo um degradê em tons alaranjados inspirado no pôr do sol. O piso cenográfico será composto por areia de praia aplicada sobre lona de proteção para preservar o piso do estúdio."
-        title="PÔR DO SOL"
-      />
-      <div className="absolute left-4 bottom-4 z-2 text-xs backdrop-blur-md text-white">
-        imagem gerada em IA para fins ilustrativos
-      </div>
-      {/* Linha divisória central no desktop */}
-      <motion.div
-        initial={{ scaleY: 0 }}
-        whileInView={{ scaleY: 1 }}
-        viewport={{ once: true, amount: 'some' }}
-        transition={{ duration: 0.9, ease, delay: 0.25 }}
-        className="pointer-events-none absolute inset-y-0 left-1/2 z-30 hidden w-px -translate-x-1/2 origin-center bg-paper/25 md:block"
-      />
+    <section ref={ref} className="relative w-full overflow-hidden bg-ink">
+      <BlueSkyContent progress={scrollYProgress} />
     </section>
   );
 }

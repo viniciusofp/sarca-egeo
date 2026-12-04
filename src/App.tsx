@@ -13,32 +13,56 @@ import Scene10 from './sections/Scene10';
 import Scene11 from './sections/Scene11';
 import Scene12 from './sections/Scene12';
 import Scene13 from './sections/Scene13';
+import Scene14 from './sections/Scene14';
+import Scene15 from './sections/Scene15';
 
 const BASE = import.meta.env.BASE_URL;
 
+function Sequence() {
+  return (
+    <>
+      <Hero />
+      <Scene2 />
+      <Scene3 />
+      <Scene4 />
+      <Scene5 />
+      <Scene7 />
+      <Scene6 />
+      <Scene8 />
+      <Scene9 />
+      <Scene10 />
+      <Scene11 />
+      <Scene12 />
+      <Scene13 />
+      <Scene14 />
+      <Scene15 />
+    </>
+  );
+}
+
 export default function App() {
   return (
-    <ReactLenis root>
+    <ReactLenis
+      root
+      options={{
+        infinite: true,
+        syncTouch: true
+      }}
+    >
       <div
-        className="fixed inset-0 w-full h-full bg-repeat pointer-events-none z-100 bg-size-[30%] mix-blend-multiply opacity-20"
+        className="fixed inset-0 z-100 h-full w-full pointer-events-none bg-repeat bg-size-[30%] mix-blend-multiply opacity-20"
         style={{ backgroundImage: `url('${BASE}web/noisy-background.jpg')` }}
-      ></div>
+      />
+
       {/* respeita prefers-reduced-motion automaticamente */}
       <MotionConfig reducedMotion="user">
         <main className="font-sans">
-          <Hero />
-          <Scene2 />
-          <Scene3 />
-          <Scene4 />
-          <Scene5 />
-          <Scene7 />
-          <Scene6 />
-          <Scene8 />
-          <Scene9 />
-          <Scene10 />
-          <Scene11 />
-          <Scene12 />
-          <Scene13 />
+          <Sequence />
+
+          {/* Clone do início (Hero) para preencher a viewport na virada do loop */}
+          <div aria-hidden="true">
+            <Hero />
+          </div>
         </main>
       </MotionConfig>
     </ReactLenis>
