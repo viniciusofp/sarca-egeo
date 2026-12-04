@@ -13,15 +13,7 @@ const fade = (delay = 0) => ({
 
 const moves = ['Zoom in', 'Chicote', 'Slow'];
 
-function WideVideo({
-  src,
-  poster,
-  label
-}: {
-  src: string;
-  poster?: string;
-  label: string;
-}) {
+function WideVideo({ src }: { src: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -59,7 +51,7 @@ export default function Scene8() {
   return (
     <section className="relative overflow-hidden bg-ink px-[6vw] py-[14vh] text-paper">
       {/* Vídeo 1 */}
-      <WideVideo src="08-01.mp4" label="Vídeo 01" />
+      <WideVideo src="08-01.mp4" />
       {/* Título + texto */}
       <div className="grid gap-10 md:grid-cols-12 md:gap-x-10 items-center">
         <div className="md:col-span-7 grid gap-16">
@@ -96,7 +88,7 @@ export default function Scene8() {
         </div>
       </div>
       {/* Vídeo 2 */}
-      <WideVideo src="08-02.mp4" label="Vídeo 02" />
+      <WideVideo src="08-02.mp4" />
     </section>
   );
 }
