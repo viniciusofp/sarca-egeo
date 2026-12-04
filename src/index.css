@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #f4f1ea;
+  --color-paper: #0a0a0a;
+  --color-accent: #ff4d2e;
+  --font-sans: 'DM Sans Variable', sans-serif;
+  --font-display: 'Momo Trust Display', sans-serif;
+  --color-sun: #ffb04f;
+  --color-sky: #0b4fc4;
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
