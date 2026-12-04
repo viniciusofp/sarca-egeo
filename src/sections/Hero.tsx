@@ -42,21 +42,14 @@ export default function Hero() {
       {/* Conteúdo */}
       <motion.div
         style={{ y: textY }}
-        className="relative z-10 flex h-full flex-col justify-between px-[6.5vw] pb-[7vh] pt-[8vh] "
+        className="relative z-10 flex h-full flex-col justify-between px-[6.5vw] pb-[7vh] pt-[8vh]  "
       >
-        <div className="">
-          <img src={`${BASE}web/egeo_branco.png`} alt="" className="w-68" />
+        <div className="w-fit backdrop-blur-md bg-sky/10 border border-white rounded p-6 flex items-center justify-center flex-col">
+          <img src={`${BASE}web/egeo_branco.png`} alt="" className="w-60" />
 
-          <div className="overflow-hidden backdrop-blur-xl w-fit">
-            <motion.p
-              initial={{ y: '110%' }}
-              animate={{ y: '0%' }}
-              transition={{ duration: 0.9, ease, delay: 1 }}
-              className="mt-1 text-3xl font-bold uppercase tracking-wide text-white w-fit pl-6 leading-none font-display"
-            >
-              Novo lançamento
-            </motion.p>
-          </div>
+          <motion.p className="mt-1 text-xl  uppercase tracking-tight text-sun w-fit  leading-none font-display">
+            Novo lançamento
+          </motion.p>
         </div>
 
         <motion.img
