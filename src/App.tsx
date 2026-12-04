@@ -3,6 +3,7 @@ import { MotionConfig } from 'motion/react';
 import Hero from './sections/Hero';
 import Scene2 from './sections/Scene2';
 import Scene3 from './sections/Scene3';
+import Scene4 from './sections/Scene4';
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
           <Hero />
           <Scene2 />
           <Scene3 />
+          <Scene4 />
         </main>
       </MotionConfig>
     </ReactLenis>
