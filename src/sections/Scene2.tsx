@@ -44,9 +44,9 @@ export default function Scene2() {
           >
             A partir da nossa conversa com{' '}
             <strong className="font-black">O BOTICÁRIO</strong>, apresentamos
-            aqui mais ideia de como podemos solucionar criativamente a campanha,
-            utilizando os códigos da praia a favor do personagem e de uma
-            linguagem nativa do digital, com muita personalidade e sacadas
+            aqui mais ideias de como podemos solucionar criativamente a
+            campanha, utilizando os códigos da praia a favor do personagem e de
+            uma linguagem nativa do digital, com muita personalidade e sacadas
             inteligentes de interação entre talentos e ambientação.
           </motion.p>
         </div>
