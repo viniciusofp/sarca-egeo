@@ -37,13 +37,17 @@ function SideColumn({
   baseAlt,
   overlays,
   progress,
-  side
+  side,
+  text,
+  title
 }: {
   baseSrc: string;
   baseAlt: string;
   overlays: OverlayItem[];
   progress: MotionValue<number>;
   side: 'left' | 'right';
+  text: string;
+  title: string;
 }) {
   const isLeft = side === 'left';
 
@@ -60,7 +64,25 @@ function SideColumn({
   );
 
   return (
-    <div className="relative flex h-full min-h-0 w-full p-[4svw] items-center overflow-hidden bg-ink">
+    <div
+      className={
+        'relative flex h-full min-h-0 w-full p-[4svw] items-center overflow-hidden bg-ink'
+      }
+      style={{ justifyContent: isLeft ? 'start' : 'end' }}
+    >
+      {isLeft ? (
+        <div className="absolute right-4 top-4 z-2 p-4 bg-paper rounded backdrop-blur-md text-ink w-xs">
+          <p className="font-bold uppercase text-sky">{title}</p>
+          <p className="text-xs">{text}</p>
+          <p className="text-xs text-ink/40"></p>
+        </div>
+      ) : (
+        <div className="absolute left-4 top-4 z-2 p-4 bg-paper rounded backdrop-blur-md text-ink w-xs">
+          <p className="font-bold uppercase text-sun">{title}</p>
+          <p className="text-xs">{text}</p>
+          <p className="text-xs text-ink/40"></p>
+        </div>
+      )}
       {/* Imagem base de fundo */}
       <motion.div
         initial={{ opacity: 0, y: isLeft ? 36 : -36, scale: 1.12 }}
@@ -127,6 +149,8 @@ export default function Scene13() {
         baseAlt="Cena esquerda"
         overlays={leftStack}
         progress={scrollYProgress}
+        text="Pintura de espaço delimitado na parede do Estúdio na cor azul (pintura sólida). Areia no chão aplicada sobre lona de proteção"
+        title="CÉU AZUL"
       />
 
       <SideColumn
@@ -135,8 +159,12 @@ export default function Scene13() {
         baseAlt="Cena direita"
         overlays={rightStack}
         progress={scrollYProgress}
+        text="Estrutura em trainel com aplicação de material impresso e tensionado, reproduzindo um degradê em tons alaranjados inspirado no pôr do sol. O piso cenográfico será composto por areia de praia aplicada sobre lona de proteção para preservar o piso do estúdio."
+        title="PÔR DO SOL"
       />
-
+      <div className="absolute left-4 bottom-4 z-2 text-xs backdrop-blur-md text-white">
+        imagem gerada em IA para fins ilustrativos
+      </div>
       {/* Linha divisória central no desktop */}
       <motion.div
         initial={{ scaleY: 0 }}
